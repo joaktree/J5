@@ -2,6 +2,18 @@
 	<changelog>
 		<element>com_joaktree</element>
 		<type>package</type>
+		<version>2.5.18</version>
+        <note>
+            <item>Update : 2026-11-29</item>
+        </note>
+        <fix>
+            <item>Router: only add personId segment for views that parse it by @Pinkeltje in https://github.com/joaktree/J5/pull/62</item>
+            <item>Person form media: create the person's picture folder and open the media selector there by @Pinkeltje in https://github.com/joaktree/J5/pull/63</item>
+        </fix>
+    </changelog>
+	<changelog>
+		<element>com_joaktree</element>
+		<type>package</type>
 		<version>2.5.17</version>
         <note>
             <item>Update : 2026-11-20</item>
