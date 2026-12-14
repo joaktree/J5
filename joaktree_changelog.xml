@@ -7,7 +7,7 @@
             <item>Update : 2026-12-14</item>
         </note>
         <security>
-            <item>Interactive Tree : block restricted access trees</item>
+            <item>Interactive Tree : block restricted access trees (simpler fix proposed by Yuji Takada, MEGA WAVE INC. and its IA)</item>
         </security>
         <fix>
             <item>Interactive Tree : moving miny-tree icons to left side</item>
