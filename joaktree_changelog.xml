@@ -2,6 +2,23 @@
 	<changelog>
 		<element>com_joaktree</element>
 		<type>package</type>
+		<version>2.5.19</version>
+        <note>
+            <item>Update : 2026-12-14</item>
+        </note>
+        <security>
+            <item>Interactive Tree : block restricted access trees</item>
+        </security>
+        <fix>
+            <item>Interactive Tree : moving miny-tree icons to left side</item>
+        </fix>
+        <addition>
+            <item>Isotope view : add pagination</item>
+        </addition>
+    </changelog>
+	<changelog>
+		<element>com_joaktree</element>
+		<type>package</type>
 		<version>2.5.18</version>
         <note>
             <item>Update : 2026-11-29</item>

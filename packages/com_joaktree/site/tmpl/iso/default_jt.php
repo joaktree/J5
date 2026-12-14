@@ -385,9 +385,16 @@ foreach ($layouts_order as $layout) {
 }
 
 ?>
-</div>
 
 </div>
+</div>
+<div class="pagination joaktree-iso-pagination" data="<?php echo $com_id;?>">	
+	<?php  $lapagination = $this->pagination->getPagesLinks($this->params);
+    echo $lapagination;
+    ?>
+</div>
+
+
 <div class="jt-update">
 	<?php echo $this->lists[ 'lastUpdate' ]; ?>
 </div>

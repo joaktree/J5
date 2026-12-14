@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE extension>
 <extension 	type="module" version="3.0" client="site" method="upgrade">
 	<name>Joaktree Show Update</name>
 	<old_author>Jan Suhr, Color Consult AB</old_author>
@@ -9,11 +8,11 @@
 	<old_authorEmail>info@joaktree.com</old_authorEmail>
 	<old_authorUrl>www.joaktree.com</old_authorUrl>
     <author>Robert Gastaud</author>
-	<creationDate>2026-11-29</creationDate>
+	<creationDate>2026-12-14</creationDate>
 	<copyright>(C) 2017 JoomXtensions.com</copyright>
 	<authorEmail>rg-consultant@robertg-conseil.fr</authorEmail>
 	<authorUrl>www.joomxtensions.com</authorUrl>	
-   <version>2.5.18</version>
+    <version>2.5.19</version>
 	<description>MOD_JOAKTREE_SHOW_UPDATE_DESC</description>
 
     <namespace path="src">Joaktree\Module\Showupdate</namespace>	

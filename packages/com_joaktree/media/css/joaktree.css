@@ -514,3 +514,9 @@ fieldset.joaktreeform .media-preview input.input-small {
   animation-name: reveal;
   animation-direction: reverse;
 }
+/* mini tree : moving mini-tree icon to left side */
+#FamilyChart.f3 div.mini-tree{
+    text-align: left;
+    left: 1em;   
+    top: -1em;
+}

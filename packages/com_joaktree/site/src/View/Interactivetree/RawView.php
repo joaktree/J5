@@ -62,7 +62,10 @@ class RawView extends BaseHtmlView
         $this->person			= $model->getPerson();
 
         $lists[ 'app_id' ]		= $this->person->app_id;
-
+        if (!$lists['userAccess'] || !isset($this->person) || !$this->person->id || !$lists['treeId']) {
+            echo Text::_('JT_NOACCESS');
+            return false;
+        }
         if ($what == 'full') {
             // Access
             // Person + generations

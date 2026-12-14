@@ -210,6 +210,29 @@ JTIsotope.prototype.goisotope = function(isoid) {
 			this.updateFilterCounts();
 		});
 	}
+//  clear search button + reset filter on new page buttons
+    var pagebuttons = document.querySelectorAll($myiso.me+'.pagination__wrapper li.page-item');
+	for (var cl=0; cl< pagebuttons.length;cl++) {
+        ['click', 'touchstart'].forEach(type => {
+            pagebuttons[cl].addEventListener( type, function(e) {
+                let isoid = this.getAttribute('data');
+                if (!isoid) isoid = this.parentNode.parentNode.parentNode.parentNode.getAttribute('data'); // get isotope component id
+                let isoobj = jtisotope[isoid]; // get isotope object
+       			isoobj.filters['family'] = ['*']
+                isoobj.filters['alpha'] = ['*'];
+                if (isoobj.quicksearch) {
+                    isoobj.CG_Cookie_Set(isoid,'search','')                    
+                    isoobj.quicksearch.value = "";
+                    isoobj.quicksearch.focus();
+                }
+                isoobj.update_cookie_filter();
+                adiv = document.querySelector('.isotope-main');
+                isoobj.addClass(adiv,'hidden');
+                adiv = document.querySelector('.article-loading');
+                isoobj.removeClass(adiv,'hidden');    
+            })
+        }) 
+    }
 //  clear search button + reset filter buttons
     var cancelsquarred = document.querySelectorAll($myiso.me+'.ison-cancel-squared');
 	for (var cl=0; cl< cancelsquarred.length;cl++) {

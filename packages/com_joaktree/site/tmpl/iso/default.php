@@ -17,10 +17,6 @@
 defined('_JEXEC') or die('Restricted access');
 use Joomla\CMS\Application\ApplicationHelper;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Language\Text;
-use Joomla\CMS\HTML\HTMLHelper;
-use Joomla\CMS\Router\Route;
-use Joomla\CMS\Uri\Uri;
 use Joaktree\Component\Joaktree\Site\Helper\JoaktreeHelper;
 
 $comfield	= 'media/com_joaktree/';
@@ -32,7 +28,7 @@ $document = $app->getDocument();
 $this->iso_params = JoaktreeHelper::getJTParams();
 
 /** @var Joomla\CMS\WebAsset\WebAssetManager $wa */
-$wa = $app->getDocument()->getWebAssetManager();
+$wa = $document->getWebAssetManager();
 
 $wa->registerAndUseStyle('joaktree', $comfield.'css/joaktree.css');
 $wa->registerAndUseStyle('iso', $comfield.'css/iso/isotope.css');
@@ -46,12 +42,8 @@ if ($this->iso_params->get("pagination", "false") == 'infinite') {
 $wa->registerAndUseScript('isotope', $comfield.'js/iso/isotope.min.js');
 $wa->registerAndUseScript('packery', $comfield.'js/iso/packery-mode.min.js');
 $wa->registerAndUseScript('rslider', $comfield.'js/iso/rSlider.min.js');
+$wa->registerAndUseScript('iso', $comfield.'js/iso/init.min.js');
 
-if ((bool) $app->getConfig()->get('debug')) {
-    $document->addScript(''.URI::base(true).'/media/com_joaktree/js/iso/init.js');
-} else {
-    $wa->registerAndUseScript('iso', $comfield.'js/iso/init.min.js');
-}
 $this->families = array();
 $this->families_alias = array();
 $this->family_count = array();
@@ -77,7 +69,9 @@ $first = "";
 foreach ($this->personlist as $key => $item) {
     $alias = ApplicationHelper::stringURLSafe((string) $item->familyName);
     $char = strtoupper(substr($item->familyName, 0, 1));
-    if (!$first && ctype_alpha($char)) $first = strtoupper($char);
+    if (!$first && ctype_alpha($char)) {
+        $first = strtoupper($char);
+    }
     $this->families[$alias] = $item->familyName;
     $this->families_alias[$alias] = $alias;
     if (!isset($this->family_count[$alias])) {
@@ -107,9 +101,7 @@ if (($this->displayrange == "true") && ($this->rangestep == "auto")) {
     }
     $this->rangestep = $step;
 }
-//if (count($this->personlist) > 300) {
-    $this->default_letter = $first;
-//}
+$this->default_letter = $first;
 $document->addScriptOptions(
     'com_joaktree_'.$com_id,
     array(  'layout' => $this->iso_layout, 'nbcol' => $this->iso_params->get('iso_nbcol', 2),

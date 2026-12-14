@@ -31,17 +31,22 @@ class IsoModel extends BaseDatabaseModel
     {
         parent::__construct($config, $factory);
 
-        $app 		= Factory::getApplication('site');
+        $app 		= Factory::getApplication();
 
         $context			= 'com_joaktree.list.iso.';
-        // Get the pagination request variables
-        $limit		= $app->getUserStateFromRequest('global.list.limit', 'limit', $app->getCfg('list_limit'), 'int');
 
+        $params			= JoaktreeHelper::getJTParams();
+        // Get the pagination request variables
+        $paginationReq = $params->get('pagination', 'false');
+        $limit = 0;
+        if ($paginationReq == 'true') {
+            $limit		= $params->get('pagelimit', 0);
+        }
         $limitstart	= $app->getUserStateFromRequest($context.'limitstart', 'limitstart', 0, 'int');
         // In case limit has been changed, adjust limitstart accordingly
         $limitstart = ($limit != 0 ? (floor($limitstart / $limit) * $limit) : 0);
 
-        $this->setState('limit', 0);
+        $this->setState('limit', $limit);
         $this->setState('limitstart', $limitstart);
     }
 
@@ -128,7 +133,7 @@ class IsoModel extends BaseDatabaseModel
 
     private function _buildContentOrderBy()
     {
-        $app 				= Factory::getApplication('site');
+        $app 				= Factory::getApplication();
 
         $context			= 'com_joaktree.list.iso.';
         $filter_order		= $app->getUserStateFromRequest($context.'filter_order', 'filter_order', 'jpn.familyName', 'cmd');

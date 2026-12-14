@@ -59,11 +59,19 @@
 				<option value="50">50</option>
 				<option value="100">100</option>
 			</field>
-            
 			<field	name="displayalpha"
 				type="hidden" class="btn-group clear" default="true"
 				label="JT_ISO_DISPLAYALPHA" description="JT_ISO_DISPLAYALPHADESC" >
 			</field>
+            <field	name="pagination"
+				type="radio" class="btn-group half left" default="false"
+				label="JT_ISO_PAGINATION" description="JT_ISO_PAGINATIONDESC" >
+				<option value="false">JNO</option> 
+				<option value="true">JYES</option> 
+			</field>
+            <field	name="pagelimit" showon="pagination:true"
+				type="number"	default="1000"	min="1"	step="50"
+				label="JT_ISO_PAGELIMIT"	description="JT_ISO_PAGELIMITDESC" class="half right"	/>
 		</fieldset>
 	</fields>
 </metadata>
