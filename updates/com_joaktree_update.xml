@@ -5,15 +5,15 @@
 		<description>Joaktree J5 package</description>
 		<element>com_joaktree</element>
 		<type>component</type>
-		<version>2.5.19</version>
+		<version>2.6.0</version>
         <client>administrator</client>
 		<changelogurl>https://raw.githubusercontent.com/joaktree/J5/master/joaktree_changelog.xml</changelogurl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/joaktree/J5/releases/download/2.5.19/Joaktree_for_J5-v2.5.19.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/joaktree/J5/releases/download/2.6.0/Joaktree_for_J5-v2.6.0.zip</downloadurl>
 		</downloads>
 		<maintainer>ConseilGouz</maintainer>
 		<maintainerurl>https://www.conseilgouz.com</maintainerurl>
 		<targetplatform name="joomla" version="((4\.(0|1|2|3|4))|(5\.(0|1|2|3|4|5|6|7|8|9))|(6\.(0|1|2|3|4)))"/>
-		<sha256>f90d4f1bcf30b0eae81e081821e49d8941764b6f5bc7b6d0467f902949a890b6</sha256>
+		<sha256>4023ba51eadb0216fe4a5a0d04ffd4097932c78d0d7c7ef5c9564f24493a1105</sha256>
 	</update>
 </updates>
