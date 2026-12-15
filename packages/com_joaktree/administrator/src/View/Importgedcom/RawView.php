@@ -18,6 +18,10 @@ namespace Joaktree\Component\Joaktree\Administrator\View\Importgedcom;
 // no direct access
 defined('_JEXEC') or die('Restricted access');
 
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Session\Session;
+use Joomla\CMS\Response\JsonResponse;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 
 class RawView extends BaseHtmlView {
@@ -27,6 +31,16 @@ class RawView extends BaseHtmlView {
 	 */
 	public function display($tpl = null)
 	{	
+        if (!Session::checkToken('get')) {
+            echo new JsonResponse(null, Text::_('JINVALID_TOKEN'), true);
+            exit;
+        }
+        $user = Factory::getApplication()->getIdentity();
+        if (!$user->authorise('core.manage')) {
+            echo new JsonResponse(null, Text::_('JT_NOACCESS'), true);
+            return;
+        }
+    
 		$items			= $this->get( 'Gedcom' );
 		$tpl			= 'raw';
 		$this->items=$items;

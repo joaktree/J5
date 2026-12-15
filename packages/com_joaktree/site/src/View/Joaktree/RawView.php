@@ -20,7 +20,10 @@ namespace Joaktree\Component\Joaktree\Site\View\Joaktree;
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Joomla\CMS\Response\JsonResponse;
+use Joomla\CMS\Session\Session;
 
 /**
  * HTML View class for the Joaktree component
@@ -29,6 +32,10 @@ class RawView extends BaseHtmlView
 {
     public function display($tpl = null)
     {
+        if (!Session::checkToken('get')) {
+            echo new JsonResponse(null, Text::_('JINVALID_TOKEN'), true);
+            exit;
+        }
 
         $lang 	= Factory::getApplication()->getLanguage();
         $lang->load('com_joaktree.gedcom', JPATH_ADMINISTRATOR);
@@ -41,6 +48,18 @@ class RawView extends BaseHtmlView
         // Person
         $this->person			= $model->getPerson();
         $this->lists['technology']	= $model->getTechnology();
+        $this->lists['userAccess'] 	= $model->getAccess();       
+        
+        $session = Factory::getApplication()->getSession();
+        if ($this->person->tree_id != $session->get('joaktree.treeId') ||
+            $this->person->app_id != $session->get('joaktree.appId')) { // forgery ?
+            echo Text::_('JT_NOACCESS');
+            return false;
+        }
+        if (!$this->lists['userAccess']) {
+            echo Text::_('JT_NOACCESS');
+            return false;
+        }
 
         if (($layout == '_detailnotes') or ($layout == '_mainnotes')) {
             $notes[ 'type' ] = 		$model->getJtType();

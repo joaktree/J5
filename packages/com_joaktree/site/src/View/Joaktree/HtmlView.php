@@ -136,6 +136,12 @@ class HtmlView extends BaseHtmlView
         } else {
             $lists[ 'action' ]	= 'onMouseOver';
         }
+        $session = Factory::getApplication()->getSession();
+        $session->set('joaktree.treeId', $this->person->tree_id);
+        $session->set('joaktree.appId', $this->person->app_id);
+        $session->set('joaktree.technology', $this->person->technology);
+        $session->set('joaktree.personId', $this->person->id);
+
         $this->Html = $Html;
         $this->canDo = $canDo;
         $this->lists = $lists;

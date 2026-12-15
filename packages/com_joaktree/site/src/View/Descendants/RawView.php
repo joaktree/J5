@@ -20,7 +20,10 @@ namespace Joaktree\Component\Joaktree\Site\View\Descendants;
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView;
+use Joomla\CMS\Response\JsonResponse;
+use Joomla\CMS\Session\Session;
 use Joaktree\Component\Joaktree\Site\Helper\JoaktreeHelper;
 
 /**
@@ -30,6 +33,10 @@ class RawView extends HtmlView
 {
     public function display($tpl = null)
     {
+        if (!Session::checkToken('get')) {
+            echo new JsonResponse(null, Text::_('JINVALID_TOKEN'), true);
+            exit;
+        }
 
         $lang 	= Factory::getApplication()->getLanguage();
         $lang->load('com_joaktree.gedcom', JPATH_ADMINISTRATOR);
@@ -52,6 +59,17 @@ class RawView extends HtmlView
         $lists[ 'startGenNum' ]	= 1;
         $lists[ 'endGenNum' ]	= (int) $params->get('descendantlevel', 20);
         $lists[ 'app_id' ]		= $this->person->app_id;
+
+        $session = Factory::getApplication()->getSession();
+        if ($lists['treeId'] != $session->get('joaktree.treeId') ||
+            $lists['app_id'] != $session->get('joaktree.appId')) { // forgery ?
+            echo Text::_('JT_NOACCESS');
+            return false;
+        }
+        if (!$lists['userAccess']) {
+            echo Text::_('JT_NOACCESS');
+            return false;
+        }
 
         $this->personId = $personId;
         $this->lists = $lists;

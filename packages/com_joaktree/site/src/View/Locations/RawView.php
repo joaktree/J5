@@ -20,7 +20,10 @@ namespace Joaktree\Component\Joaktree\Site\View\Locations;
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView;
+use Joomla\CMS\Session\Session;
+use Joomla\CMS\Response\JsonResponse;
 use Joaktree\Component\Joaktree\Site\Helper\JoaktreeHelper;
 
 /**
@@ -30,10 +33,12 @@ class RawView extends HtmlView
 {
     public function display($tpl = null)
     {
-
         $lang 	= Factory::getApplication()->getLanguage();
         $lang->load('com_joaktree.gedcom', JPATH_ADMINISTRATOR);
-
+        if (!Session::checkToken('get')) {
+            echo new JsonResponse(null, Text::_('JINVALID_TOKEN'), true);
+            exit;
+        }
         $model = $this->getModel();
 
         $this->lists 		= array();
@@ -57,6 +62,16 @@ class RawView extends HtmlView
         $this->lists['userAccess'] 	= $model->getAccess();
         $this->lists['menuItemId'] 	= $menus[ $this->lists['tree_id'] ];
         $this->lists['interactiveMap'] 	= $model->getInteractiveMap();
+
+        $session = Factory::getApplication()->getSession();
+        if ($this->lists['tree_id'] != $session->get('joaktree.treeId')) { // forgery ?
+            echo Text::_('JT_NOACCESS');
+            return false;
+        }
+        if (!$this->lists['userAccess']) {
+            echo Text::_('JT_NOACCESS');
+            return false;
+        }
 
         //location list
         $this->lists['columns']		= (int) $this->params->get('columnsLoc', '3');

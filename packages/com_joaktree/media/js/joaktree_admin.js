@@ -186,94 +186,58 @@ function toggleMapSetting() {
 	}
 }
 
-function old_importGedcom() {
-	
-	var myRequest = new Request({
-	    url: 'index.php?option=com_joaktree&view=importgedcom&format=raw&tmpl=component',
-	    method: 'get',
-		onFailure: function(xhr) {
-			alert('Error occured for url: ' + url);
-		},
-		onComplete: function(response) {
-	    	HandleResponseGedcom('import', response);	    		
-		}
-	}).send();
-}
-function old_exportGedcom() {
-				//console.log('OK');
-	var myRequest = new Request({
-	    url: 'index.php?option=com_joaktree&view=exportgedcom&format=raw&tmpl=component',
-	    method: 'get',
-		onFailure: function(xhr) {
-			alert('Error occured for url: ' + url);
-		},
-		onComplete: function(response) {
-			HandleResponseGedcom('export', response);	    		
-		}
-	}).send();
-}
 function importGedcom() {
     var url = 'index.php?option=com_joaktree&view=importgedcom&format=raw&tmpl=component';
 
-    fetch(url)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
-            }
-            return response.text();
-        })
-        .then(responseText => {
-            HandleResponseGedcom('import', responseText);
-        })
-        .catch(error => {
-            console.log('Error occurred for url: ' + url);
-        });
+    Joomla.request({
+        method : 'POST',
+		url : url,
+		onSuccess: function(data, xhr) {
+            HandleResponseGedcom('import', data);
+        },
+        onError: function(message) {
+            console.log(message.responseText)
+            alert("Request failed: " + message.responseText);
+        }
+    });
 }
 
 
 function exportGedcom() {
     
     var url = 'index.php?option=com_joaktree&view=exportgedcom&format=raw&tmpl=component';
-			//console.log('url : ' + url);
-    
-    fetch(url)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
-            }
-            return response.text();
-        })
-        .then(responseText => {
-			HandleResponseGedcom('export', responseText);
-        })
-        .catch(error => {
-            //alert('Error occurred for url: ' + url);
-			console.log('Error occured for url: ' + url);
-        });
+    Joomla.request({
+        method : 'POST',
+		url : url,
+		onSuccess: function(data, xhr) {
+            HandleResponseGedcom('export',data);
+        },
+        onError: function(message) {
+            console.log(message.responseText)
+            alert("Request failed: " + message.responseText);
+        }
+    });
 }
 
 function delExportFile(id) {
 	var url = 'index.php?option=com_joaktree&view=exportgedcom&format=raw&tmpl=component&task=del&id='+id;
-    fetch(url)
-		.then(response => {
-           	if (!response.ok) {
-               	throw new Error('Network response was not ok');
-           	}
-			console.log('Response: ' + response.ok);
-                return response.text();
-        	})
-        .	then(responseText => {
-           		console.log('Response: ' + responseText);
-				btn = document.getElementById("btndelexport");
-				btn.style.display = "none";
-				btn = document.getElementById("btngetexport");
-				btn.style.display = "none";
-                curmsg = document.getElementById('procmsg').innerHTML;
-                document.getElementById('procmsg').innerHTML = curmsg + '<br />' + responseText;
-	        })
-       		.catch(error => {
-           		console.log('Error occurred for url');
-      		});
+    Joomla.request({
+        method : 'POST',
+		url : url,
+		onSuccess: function(data, xhr) {
+            console.log('Response: ' + data);
+			btn = document.getElementById("btndelexport");
+			btn.style.display = "none";
+			btn = document.getElementById("btngetexport");
+			btn.style.display = "none";
+            curmsg = document.getElementById('procmsg').innerHTML;
+            document.getElementById('procmsg').innerHTML = curmsg + '<br />' + data;
+        },
+        onError: function(message) {
+            console.log(message.responseText)
+            alert("Request failed: " + message.responseText);
+        }
+    });
 }
 
 
@@ -382,38 +346,23 @@ function HandleResponseGedcom(type, response) {
 	}
 }
 
-function old_assignft(url1) {
-	
-	if (!url1) { url1 = 'index.php?option=com_joaktree&view=trees&format=raw&tmpl=component&init=0'; }
-	
-	var myRequest = new Request({
-	    url: url1,
-	    method: 'get',
-		onFailure: function(xhr) {
-			alert('Error occured for url: ' + url);
-		},
-		onComplete: function(response) {
-	    		HandleResponseAssignft(response);	    		
-		}
-	}).send();
-}
 function assignft(url1) {
 	
 	if (!url1) { url1 = 'index.php?option=com_joaktree&view=trees&format=raw&tmpl=component&init=0'; }
-    fetch(url1)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
-            }
-            return response.text();
-        })
-        .then(responseText => {
-            HandleResponseAssignft(responseText);
-        })
-        .catch(error => {
-            console.log('Error occurred for url: ' + url1);
-        });
+
+    Joomla.request({
+        method : 'POST',
+		url : url1,
+		onSuccess: function(data, xhr) {
+            HandleResponseAssignft(data);
+        },
+        onError: function(message) {
+            console.log(message.responseText)
+            alert("Request failed: " + message.responseText);
+        }
+    });
 }
+
 function HandleResponseAssignft(response) {
 	var curmsg = document.getElementById('procmsg').innerHTML;
 	

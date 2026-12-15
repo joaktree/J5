@@ -47,20 +47,18 @@ function loadData(Source) {
         jtElement.classList.remove('jt-ajax');
         jtElement.classList.add('jt-showr');
         var index = jtElement.id;
-        var myRequest = new XMLHttpRequest();
-        myRequest.open('GET', 'index.php?option=com_joaktree&format=raw&tmpl=component&view=joaktreestart&layout=_names&treeId='+jtlsptions.lists['tree_id']+'&filter=' + index.replace('-jt-cnt', ''), true);
-        url: 'index.php?option=com_joaktree&format=raw&tmpl=component&view=joaktreestart&layout=_names&treeId='+jtlsptions.lists["tree_id"]+'&filter='+index.replace('-jt-cnt', ''), 
-        myRequest.onerror = function() {
-            alert('Error occured for url: ' + url); 
-            }
-        myRequest.onload = function() {
-            if (myRequest.status >= 200 && myRequest.status < 400) {
-                HandleResponseInd(index, myRequest.responseText);
-            } else {
+        url = 'index.php?option=com_joaktree&format=raw&tmpl=component&view=joaktreestart&layout=_names&treeId='+jtlsptions.lists['tree_id']+'&filter=' + index.replace('-jt-cnt', '');
+        Joomla.request({
+            method : 'POST',
+            url : url,
+            onSuccess: function(data, xhr) {
+                HandleResponseInd(index, data);
+            },
+            onError: function(message) {
+                console.log(message.responseText)
                 alert('Error occured for url: ' + url); 
-            };
-        };
-        myRequest.send();
+            }
+        });
     }
 }
 

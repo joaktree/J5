@@ -22,6 +22,8 @@ defined('_JEXEC') or die('Restricted access');
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Joomla\CMS\Response\JsonResponse;
+use Joomla\CMS\Session\Session;
 use Joaktree\Component\Joaktree\Site\Helper\JoaktreeHelper;
 
 /**
@@ -31,6 +33,10 @@ class RawView extends BaseHtmlView
 {
     public function display($tpl = null)
     {
+        if (!Session::checkToken('get')) {
+            echo new JsonResponse(null, Text::_('JINVALID_TOKEN'), true);
+            exit;
+        }
 
         $lang 	= Factory::getApplication()->getLanguage();
         $lang->load('com_joaktree.gedcom', JPATH_ADMINISTRATOR);
@@ -52,6 +58,17 @@ class RawView extends BaseHtmlView
         $lists[ 'startGenNum' ]	= 1;
         $lists[ 'endGenNum' ]	= $lists[ 'ancestorLevel'] + 4;
         $lists[ 'app_id' ]		= $this->person->app_id;
+
+        $session = Factory::getApplication()->getSession();
+        if ($lists['treeId'] != $session->get('joaktree.treeId') ||
+            $lists['app_id'] != $session->get('joaktree.appId')) { // forgery ?
+            echo Text::_('JT_NOACCESS');
+            return false;
+        }
+        if (!$lists['userAccess']) {
+            echo Text::_('JT_NOACCESS');
+            return false;
+        }
 
         // show dates
         $lists[ 'showDates'] 	= $params->get('ancestordates', 0);

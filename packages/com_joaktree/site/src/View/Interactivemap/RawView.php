@@ -20,7 +20,10 @@ namespace Joaktree\Component\Joaktree\Site\View\Interactivemap;
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView;
+use Joomla\CMS\Response\JsonResponse;
+use Joomla\CMS\Session\Session;
 use Joaktree\Component\Joaktree\Site\Helper\JoaktreeHelper;
 
 /**
@@ -30,6 +33,10 @@ class RawView extends HtmlView
 {
     public function display($tpl = null)
     {
+        if (!Session::checkToken('get')) {
+            echo new JsonResponse(null, Text::_('JINVALID_TOKEN'), true);
+            exit;
+        }
 
         $lang 	= Factory::getApplication()->getLanguage();
         $lang->load('com_joaktree.gedcom', JPATH_ADMINISTRATOR);

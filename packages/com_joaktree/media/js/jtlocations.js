@@ -61,20 +61,19 @@ function loadData(Sourcel) {
         jtElement.classList.remove('jt-ajax'); 
         jtElement.classList.add('jt-showr');
         const index = jtElement.id;
-        let myRequest = new XMLHttpRequest();
-        myRequest.open('GET', 'index.php?option=com_joaktree&format=raw&tmpl=component&view=locations&layout=_places&treeId='+lists['tree_id']+'&filter=' + index.replace('-jt-cnt', ''), true);
-        url: 'index.php?option=com_joaktree&format=raw&tmpl=component&view=locations&layout=_places&treeId='+lists['tree_id']+'&filter='+index.replace('-jt-cnt', ''); 
-        myRequest.onerror = function() {
-            alert('Error occured for url: ' + url); 
-        };
-        myRequest.onload = function() {
-            if (myRequest.status >= 200 && myRequest.status < 400) {
-                ;HandleResponseLoc(index, myRequest.responseText);
-            } else {
-                ;alert('Error occured for url: ' + url);
+        
+        url = 'index.php?option=com_joaktree&format=raw&tmpl=component&view=locations&layout=_places&treeId='+lists['tree_id']+'&filter=' + index.replace('-jt-cnt', '');
+        Joomla.request({
+            method : 'POST',
+            url : url,
+            onSuccess: function(data, xhr) {
+                HandleResponseLoc(index, data);
+            },
+            onError: function(message) {
+                console.log(message.responseText)
+                alert('Error occured for url: ' + url); 
             }
-        }
-        myRequest.send();
+        });
     }
 }
 function handleEvent(event) {

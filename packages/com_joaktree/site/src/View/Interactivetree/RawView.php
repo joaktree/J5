@@ -62,7 +62,14 @@ class RawView extends BaseHtmlView
         $this->person			= $model->getPerson();
 
         $lists[ 'app_id' ]		= $this->person->app_id;
-        if (!$lists['userAccess'] || !isset($this->person) || !$this->person->id || !$lists['treeId']) {
+
+        $session = Factory::getApplication()->getSession();
+        if ($lists['treeId'] != $session->get('joaktree.treeId') ||
+            $lists['app_id'] != $session->get('joaktree.appId')) { // forgery ?
+            echo Text::_('JT_NOACCESS');
+            return false;
+        }
+        if (!$lists['userAccess'] || !isset($this->person) || !$this->person->id) {
             echo Text::_('JT_NOACCESS');
             return false;
         }

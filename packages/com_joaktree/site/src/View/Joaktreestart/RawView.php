@@ -18,7 +18,11 @@ namespace Joaktree\Component\Joaktree\Site\View\Joaktreestart;
 
 // no direct access
 defined('_JEXEC') or die('Restricted access');
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView;
+use Joomla\CMS\Response\JsonResponse;
+use Joomla\CMS\Session\Session;
 use Joaktree\Component\Joaktree\Site\Helper\JoaktreeHelper;
 
 /**
@@ -28,6 +32,10 @@ class RawView extends HtmlView
 {
     public function display($tpl = null)
     {
+        if (!Session::checkToken('get')) {
+            echo new JsonResponse(null, Text::_('JINVALID_TOKEN'), true);
+            exit;
+        }
         $this->lists 		= array();
 
         $model = $this->getModel();
@@ -54,6 +62,16 @@ class RawView extends HtmlView
                                         .'&view=list'
                                         .'&Itemid='.$this->lists['menuItemId']
                                         .'&treeId='.$this->lists['tree_id'];
+
+        $session = Factory::getApplication()->getSession();
+        if ($this->lists['tree_id'] != $session->get('joaktree.treeId')) { // forgery ?
+            echo Text::_('JT_NOACCESS');
+            return false;
+        }
+        if (!$this->lists['userAccess']) {
+            echo Text::_('JT_NOACCESS');
+            return false;
+        }
 
         parent::display($tpl);
     }

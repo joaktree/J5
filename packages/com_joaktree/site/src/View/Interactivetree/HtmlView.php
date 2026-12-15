@@ -20,7 +20,7 @@ namespace Joaktree\Component\Joaktree\Site\View\Interactivetree;
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Factory;
-use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Session\Session;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joaktree\Component\Joaktree\Site\Helper\JoaktreeHelper;
 
@@ -42,8 +42,8 @@ class HtmlView extends BaseHtmlView
 
         // set up style sheets and javascript files
         $wa = Factory::getApplication()->getDocument()->getWebAssetManager();
-        $wa->registerAndUseStyle('jtcss',JoaktreeHelper::joaktreecss());
-        $wa->registerAndUseStyle('jtthemecss',JoaktreeHelper::joaktreecss($params->get('theme')));
+        $wa->registerAndUseStyle('jtcss', JoaktreeHelper::joaktreecss());
+        $wa->registerAndUseStyle('jtthemecss', JoaktreeHelper::joaktreecss($params->get('theme')));
 
         // Access
         $lists['userAccess'] 	= $model->getAccess();
@@ -66,6 +66,12 @@ class HtmlView extends BaseHtmlView
 
         $this->personId = $personId;
         $this->lists = $lists;
+
+        $session = Factory::getApplication()->getSession();
+        $session->set('joaktree.treeId', $lists['treeId']);
+        $session->set('joaktree.appId', $lists['app_id']);
+        $session->set('joaktree.technology', $lists['technology']);
+        $session->set('joaktree.personId', $this->personId);
         if ($lists['userAccess']) {
             // set title, meta title
             $document->setTitle($this->person->fullName);

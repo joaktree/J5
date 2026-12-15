@@ -19,9 +19,7 @@ namespace Joaktree\Component\Joaktree\Site\View\Joaktreestart;
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Factory;
-use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlview;
-use Joomla\CMS\Uri\Uri;
 use Joaktree\Component\Joaktree\Site\Helper\JoaktreeHelper;
 use Joaktree\Component\Joaktree\Site\Helper\Tree;
 
@@ -50,8 +48,8 @@ class Htmlview extends BaseHtmlview
 
         // set up style sheets and javascript files
         $wa = Factory::getApplication()->getDocument()->getWebAssetManager();
-        $wa->registerAndUseStyle('jtcss',JoaktreeHelper::joaktreecss());
-        $wa->registerAndUseStyle('jtthemecss',JoaktreeHelper::joaktreecss($this->params->get('theme')));
+        $wa->registerAndUseStyle('jtcss', JoaktreeHelper::joaktreecss());
+        $wa->registerAndUseStyle('jtthemecss', JoaktreeHelper::joaktreecss($this->params->get('theme')));
 
         // add script
         $this->lists['indFilter']	= $model->getNameFilter();
@@ -92,6 +90,12 @@ class Htmlview extends BaseHtmlview
         // copyright
         $this->lists[ 'CR' ]		= JoaktreeHelper::getJoaktreeCR();
 
+        $session = Factory::getApplication()->getSession();
+        $session->set('joaktree.treeId', $this->treeinfo->id);
+        $session->set('joaktree.appId', $this->treeinfo->app_id);
+        $session->set('joaktree.technology', null);
+        $session->set('joaktree.personId', null);
+
         if ($this->lists['userAccess']) {
             // set title, meta title
             if ($this->params->get('treeName')) {
@@ -127,11 +131,7 @@ class Htmlview extends BaseHtmlview
         $indCookie	= $this->params->get('indCookies', true);
         $base	= 'media/com_joaktree/';
         $wa = Factory::getApplication()->getDocument()->getWebAssetManager();
-        if ((bool)Factory::getApplication()->getConfig()->get('debug')) { // Mode debug
-            Factory::getApplication()->getDocument()->addScript(''.URI::root().'media/com_joaktree/js/jtstart.js');
-        } else {
-            $wa->registerAndUseScript('jtstart', $base.'js/jtstart.js');
-        }
+        $wa->registerAndUseScript('jtstart', $base.'js/jtstart.js');
 
         Factory::getApplication()->getDocument()->addScriptOptions(
             'joaktreestart',

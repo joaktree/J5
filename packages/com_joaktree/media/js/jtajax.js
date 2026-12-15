@@ -13,51 +13,20 @@
  *
  */
 
-function getXMLHttp()
-{
-	var xmlHttp;
-	
-	try {
-		//Firefox, Opera 8.0+, Safari
-		xmlHttp = new XMLHttpRequest();
-	}
-	catch(e) {
-		//Internet Explorer
-		try  {
-			xmlHttp = new ActiveXObject("Msxml2.XMLHTTP");
-		}
-		catch(e) {
-			try {
-				xmlHttp = new ActiveXObject("Microsoft.XMLHTTP");
-			} 
-			catch(e) {
-				// alert("Your browser does not support AJAX!")
-				oEl = document.getElementById('noajaxid');
-				if(isClassInElement(oEl, 'jt-hide')) {
-					swapClassInElement(oEl,'jt-hide','jt-show');
-				}
-				return false;
-			}
-		}
-	}
-	return xmlHttp;
-}
-
-
 function MakeRequest(url, respid)
 {
-	var xmlHttp = getXMLHttp();
-	
-	xmlHttp.onreadystatechange = function() {
-		if(xmlHttp.readyState == 4) {
-			HandleResponse(xmlHttp.responseText, respid);
-		}
-	};
-	
-	xmlHttp.open("GET", url, true);
-	xmlHttp.send(null);
+    Joomla.request({
+        method : 'POST',
+		url : url,
+		onSuccess: function(data, xhr) {
+            HandleResponse(data, respid);
+        },
+        onError: function(message) {
+            console.log(message.responseText)
+            alert("Request failed: " + message.responseText);
+        }
+    });
 }
-
 
 function HandleResponse(response, respid) {
 	document.getElementById(respid).innerHTML = response;

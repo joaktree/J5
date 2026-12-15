@@ -2,6 +2,21 @@
 	<changelog>
 		<element>com_joaktree</element>
 		<type>package</type>
+		<version>2.6.0</version>
+        <note>
+            <item>Update : 2026-12-16</item>
+        </note>
+        <change>
+            <item>Ajax : use Joomla.request</item>
+        </change>
+        <security>
+            <item>block ajax across trees/applications calls</item>
+            <item>check session token in ajax calls</item>
+        </security>
+    </changelog>
+	<changelog>
+		<element>com_joaktree</element>
+		<type>package</type>
 		<version>2.5.19</version>
         <note>
             <item>Update : 2026-12-14</item>

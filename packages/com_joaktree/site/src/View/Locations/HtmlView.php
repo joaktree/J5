@@ -65,8 +65,8 @@ class HtmlView extends BaseHtmlView
 
         // set up style sheets and javascript files
         $wa = Factory::getApplication()->getDocument()->getWebAssetManager();
-        $wa->registerAndUseStyle('jtcss',JoaktreeHelper::joaktreecss());
-        $wa->registerAndUseStyle('jtthemecss',JoaktreeHelper::joaktreecss($this->params->get('theme')));
+        $wa->registerAndUseStyle('jtcss', JoaktreeHelper::joaktreecss());
+        $wa->registerAndUseStyle('jtthemecss', JoaktreeHelper::joaktreecss($this->params->get('theme')));
 
         // add script
         $this->lists['interactiveMap'] 	= $model->getInteractiveMap();
@@ -115,6 +115,12 @@ class HtmlView extends BaseHtmlView
 
         // copyright
         $this->lists[ 'CR' ]		= JoaktreeHelper::getJoaktreeCR();
+
+        $session = Factory::getApplication()->getSession();
+        $session->set('joaktree.treeId', $this->treeinfo->id);
+        $session->set('joaktree.appId', $this->treeinfo->app_id);
+        $session->set('joaktree.technology', null);
+        $session->set('joaktree.personId', null);
 
         if ($this->lists['userAccess']) {
             // set title, meta title
